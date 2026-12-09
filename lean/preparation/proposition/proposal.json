@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\sum_{\\substack{j_1+\\cdots+j_{n-k+1}=k\\\\ \\sum_{i=1}^{n-k+1}i\\,j_i=n}}\n\\frac{k!}{\\prod_{i=1}^{n-k+1}j_i!}\\prod_{i=1}^{n-k+1}s_i^{j_i},\n\\qquad j_i\\in\\mathbb Z_{\\ge0},",
+      "id": "bell-profiles",
+      "lean_fragment": "def rosenzweigBellProfiles (n k : ℕ) : Finset (Fin (n - k + 1) → Fin (k + 1)) :=\n  Finset.univ.filter fun j =>\n    (∑ i, (j i).val) = k ∧ (∑ i, (i.val + 1) * (j i).val) = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{k!}{\\prod_{i=1}^{n-k+1}j_i!}\\prod_{i=1}^{n-k+1}s_i^{j_i}",
+      "id": "ordinary-bell-summand",
+      "lean_fragment": "noncomputable def rosenzweigOrdinaryBell (n k : ℕ) (s : ℕ → ℚ) : ℚ :=\n  ∑ j ∈ rosenzweigBellProfiles n k,\n    ((k.factorial : ℚ) / ∏ i, ((j i).val.factorial : ℚ)) *\n      ∏ i, s (i.val + 1) ^ (j i).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_{n,S}(t)=\\sum_{k=0}^{n}\\frac{(-1)^k}{k!}\\widehat B_{n,k}(s_1,\\ldots,s_{n-k+1})t^k.",
+      "id": "bell-value",
+      "lean_fragment": "noncomputable def rosenzweigBellValue (n : ℕ) (s : ℕ → ℚ) (t : ℚ) : ℚ :=\n  ∑ k ∈ Finset.range (n + 1),\n    ((-1 : ℚ) ^ k / (k.factorial : ℚ)) * rosenzweigOrdinaryBell n k s * t ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_k$ be the Bernoulli numbers with $B_1=-\\tfrac12$. For every positive integer $k$, fix $s_k^{(1)}=(1-2^{1-k})\\,2B_k/k$ and write $S_1=(s_k^{(1)})_{k\\ge1}$.",
+      "id": "bernoulli-sequence",
+      "lean_fragment": "def rosenzweigBellSequence (k : ℕ) : ℚ :=\n  (1 - (2 : ℚ) ^ ((1 : ℤ) - (k : ℤ))) * (2 * bernoulli k) / (k : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $p_{2m,S_1}(\\tfrac12-m)\\ne0$ for every positive integer $m$.",
+      "id": "positive-index-nonvanishing",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → rosenzweigBellValue (2 * m) rosenzweigBellSequence\n    ((1 : ℚ) / 2 - (m : ℚ)) ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bad2a23b173659a020c22d128f0c5f5a07bfe28f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target encodes the ordinary Bell weights by finite profiles and uses the rational Bernoulli sequence in equation (1.8). It states nonvanishing at all positive indices.",
+      "credit": "Bart Rosenzweig and Jonathan Stanfill pose Open Problem 1.3 and report small-index checks in arXiv:2606.04225v1. TrureTuring gives the universal formal proof in LogLaplacianBellNonvanishing.result.",
+      "motivation": "Theorem 1.2 writes each candidate diagonal residue of K₁ at t = 1/2 − m as a nonzero scalar times the Bell value in Open Problem 1.3. A nonzero value makes that candidate a simple pole.",
+      "statement": "Show that $p_{2m,S_1}(\\tfrac12-m)\\ne0$ for every positive integer $m$.",
+      "title": "Rosenzweig–Stanfill Open Problem 1.3 on Bell polynomial nonvanishing"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题以有限重数组表示普通偏贝尔多项式的求和，采用式 (1.8) 的有理伯努利系数，并陈述对所有正整数指标成立的非零性。",
+      "credit": "Bart Rosenzweig 和 Jonathan Stanfill 在 arXiv:2606.04225v1 提出开放问题 1.3，并报告小指标的核验。TrureTuring 的 LogLaplacianBellNonvanishing.result 给出全称命题的形式化证明。",
+      "motivation": "定理 1.2 将 K₁ 在空间对角线上、时间 t = 1/2 − m 的候选留数写为非零因子与开放问题 1.3 中贝尔多项式值的乘积。该值非零便说明对应点是一阶极点。",
+      "statement": "证明对每个正整数 $m$，都有 $p_{2m,S_1}(\\tfrac12-m)\\ne0$。",
+      "title": "Rosenzweig–Stanfill 关于贝尔多项式值非零性的开放问题 1.3"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085203-81B1-RosenzweigStanfillBellNonvanishing",
+  "review_scope": {
+    "boundary_cases": "The first included index is m = 1. For n = 2m and k = 0 the profile set is empty, while k = n is included. Sequence entries always have a positive index.",
+    "correspondence": {
+      "conclusion": "For every qualifying m the Bell expression at index 2m and argument 1/2−m differs from zero in ℚ, giving the universal nonvanishing asked in the paper.",
+      "correspondence": "Fin (n−k+1) reindexes positive positions by i.val+1. The total count k bounds each nonnegative entry, and the evaluation point and sequence are rational, so the finite Lean sum preserves every source term and its equality to zero.",
+      "definitions": "Equation (1.5) supplies the outer sum. Equations (1.20)–(1.21) supply the factorial weights, positive sequence indices and both profile constraints. Equation (1.8) fixes S₁.",
+      "hypotheses": "The target assumes exactly 1 ≤ m for a natural m and always uses the fixed rational sequence S₁. No restriction on the parity of m or bound on its size is imposed.",
+      "reviewer": "site-review-Gpvqt7WR8T7elcrRzN6s6r2v3WxuKIlpZIGzTN0_VKY",
+      "scope": "The exact target is Open Problem 1.3. Equation (1.7) gives its diagonal pole interpretation, and §1.1 and Remark 2.7 give equivalent formulations. The four clauses of Open Problem 1.6 and the Cⱼ closed-form question have their own scopes.",
+      "source_statement": "Open Problem 1.3 of Rosenzweig and Stanfill, arXiv:2606.04225v1, §1, p. 2, asks that p_{2m,S₁}(1/2−m) be nonzero for all positive m, with S₁ fixed by equation (1.8)."
+    },
+    "dependencies": "The frozen source uses Mathlib finite sums, rational fields and Bernoulli numbers. The proof adapter uses a profile equivalence and the pinned D5.S3.ArithSums.LogLaplacianBellNonvanishing.result.",
+    "domains": "The outer index is a positive natural number. Profiles use nonnegative integer counts. The coefficients, evaluation argument and output are rational, with the same zero test under the canonical embedding into ℝ or ℂ.",
+    "nonvacuity": "All positive m are admitted and the profile j₂ = m satisfies both summation constraints at k = m. At m = 1 the value is 1/24 by direct substitution.",
+    "preparer": "site-publication-bad2a23b173659a020c22d128f0c5f5a07bfe28f",
+    "reviewer": "site-review-Gpvqt7WR8T7elcrRzN6s6r2v3WxuKIlpZIGzTN0_VKY",
+    "source_sha256": "7e8f267aef8bcbdfdfb43b02c0fe4286dcbda9af5028b5648ce34b95a6b0d9be",
+    "target_digest": "1ecca18323f6843a6ea879a3c8673a8d99a11698c0ce333449a784ba1ee4e73b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bart Rosenzweig",
+      "Jonathan Stanfill"
+    ],
+    "locator": "arXiv:2606.04225v1, §1, printed and PDF p. 2, Open Problem 1.3, Definition 1.1 and equation (1.8). Section 1.2, p. 6, equations (1.20)–(1.21).",
+    "path": "README.md",
+    "prior_credit": "Rosenzweig and Stanfill pose the universal nonvanishing problem and report checks for small indices. Their Theorem 1.2 and equation (1.7) identify the Bell values in the residues of the candidate poles.",
+    "revision": "bad2a23b173659a020c22d128f0c5f5a07bfe28f",
+    "sha256": "7e8f267aef8bcbdfdfb43b02c0fe4286dcbda9af5028b5648ce34b95a6b0d9be"
+  },
+  "source_digest": "7e8f267aef8bcbdfdfb43b02c0fe4286dcbda9af5028b5648ce34b95a6b0d9be",
+  "sources": {
+    "README.md": {
+      "sha256": "7e8f267aef8bcbdfdfb43b02c0fe4286dcbda9af5028b5648ce34b95a6b0d9be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The profiles in (1.21). The index `i` represents the paper's index `i + 1`.\nEvery entry is bounded by `k` because the entries sum to `k`. -/\ndef rosenzweigBellProfiles (n k : ℕ) : Finset (Fin (n - k + 1) → Fin (k + 1)) :=\n  Finset.univ.filter fun j =>\n    (∑ i, (j i).val) = k ∧ (∑ i, (i.val + 1) * (j i).val) = n\n\n/-- The partial ordinary Bell polynomial of (1.20). -/\nnoncomputable def rosenzweigOrdinaryBell (n k : ℕ) (s : ℕ → ℚ) : ℚ :=\n  ∑ j ∈ rosenzweigBellProfiles n k,\n    ((k.factorial : ℚ) / ∏ i, ((j i).val.factorial : ℚ)) *\n      ∏ i, s (i.val + 1) ^ (j i).val\n\n/-- The Bell polynomial expression in Definition 1.1, equation (1.5). -/\nnoncomputable def rosenzweigBellValue (n : ℕ) (s : ℕ → ℚ) (t : ℚ) : ℚ :=\n  ∑ k ∈ Finset.range (n + 1),\n    ((-1 : ℚ) ^ k / (k.factorial : ℚ)) * rosenzweigOrdinaryBell n k s * t ^ k\n\n/-- The sequence `S₁` of (1.8), with an integer exponent and `B₁ = -1/2`.\nBell profiles only use entries with positive index. -/\ndef rosenzweigBellSequence (k : ℕ) : ℚ :=\n  (1 - (2 : ℚ) ^ ((1 : ℤ) - (k : ℤ))) * (2 * bernoulli k) / (k : ℚ)\n\n/-- Rosenzweig–Stanfill Open Problem 1.3, arXiv:2606.04225v1, p. 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → rosenzweigBellValue (2 * m) rosenzweigBellSequence\n    ((1 : ℚ) / 2 - (m : ℚ)) ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "1ecca18323f6843a6ea879a3c8673a8d99a11698c0ce333449a784ba1ee4e73b"
+  },
+  "target_id": "proposition"
+}
