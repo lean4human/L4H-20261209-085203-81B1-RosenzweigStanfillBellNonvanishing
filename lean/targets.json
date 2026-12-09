@@ -24,6 +24,30 @@
           "value": "定理 1.2 将基本解在空间对角线上、时间点 $t=\\tfrac12-m$ 的留数表示为这些贝尔多项式值与非零因子的乘积。非零性将说明 $m\\ge1$ 对应的每个候选点都是一阶极点。"
         }
       },
+      "review": {
+        "boundary_cases": "The first included index is m = 1. For n = 2m and k = 0 the profile set is empty, while k = n is included. Sequence entries always have a positive index.",
+        "correspondence": {
+          "conclusion": "For every qualifying m the Bell expression at index 2m and argument 1/2−m differs from zero in ℚ, giving the universal nonvanishing asked in the paper.",
+          "correspondence": "Fin (n−k+1) reindexes positive positions by i.val+1. The total count k bounds each nonnegative entry, and the evaluation point and sequence are rational, so the finite Lean sum preserves every source term and its equality to zero.",
+          "definitions": "Equation (1.5) supplies the outer sum. Equations (1.20)–(1.21) supply the factorial weights, positive sequence indices and both profile constraints. Equation (1.8) fixes S₁.",
+          "hypotheses": "The target assumes exactly 1 ≤ m for a natural m and always uses the fixed rational sequence S₁. No restriction on the parity of m or bound on its size is imposed.",
+          "reviewer": "site-review-Gpvqt7WR8T7elcrRzN6s6r2v3WxuKIlpZIGzTN0_VKY",
+          "scope": "The exact target is Open Problem 1.3. Equation (1.7) gives its diagonal pole interpretation, and §1.1 and Remark 2.7 give equivalent formulations. The four clauses of Open Problem 1.6 and the Cⱼ closed-form question have their own scopes.",
+          "source_statement": "Open Problem 1.3 of Rosenzweig and Stanfill, arXiv:2606.04225v1, §1, p. 2, asks that p_{2m,S₁}(1/2−m) be nonzero for all positive m, with S₁ fixed by equation (1.8)."
+        },
+        "dependencies": "The frozen source uses Mathlib finite sums, rational fields and Bernoulli numbers. The proof adapter uses a profile equivalence and the pinned D5.S3.ArithSums.LogLaplacianBellNonvanishing.result.",
+        "domains": "The outer index is a positive natural number. Profiles use nonnegative integer counts. The coefficients, evaluation argument and output are rational, with the same zero test under the canonical embedding into ℝ or ℂ.",
+        "evidence": {
+          "audit_sha256": "710a373787e08720a9be1c2f1eb7b7cad9a63cdf750f083fd2f0041dd6f37c0e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fdef3fa21b3f0038a4766c9a3213c67c7a37c7ad808c90ac68834336efd535bb"
+        },
+        "nonvacuity": "All positive m are admitted and the profile j₂ = m satisfies both summation constraints at k = m. At m = 1 the value is 1/24 by direct substitution.",
+        "preparer": "site-publication-bad2a23b173659a020c22d128f0c5f5a07bfe28f",
+        "reviewer": "site-review-Gpvqt7WR8T7elcrRzN6s6r2v3WxuKIlpZIGzTN0_VKY",
+        "source_sha256": "7e8f267aef8bcbdfdfb43b02c0fe4286dcbda9af5028b5648ce34b95a6b0d9be",
+        "target_digest": "1ecca18323f6843a6ea879a3c8673a8d99a11698c0ce333449a784ba1ee4e73b"
+      },
       "source": {
         "authors": [
           "Bart Rosenzweig",
@@ -35,7 +59,7 @@
         "revision": "bad2a23b173659a020c22d128f0c5f5a07bfe28f",
         "sha256": "7e8f267aef8bcbdfdfb43b02c0fe4286dcbda9af5028b5648ce34b95a6b0d9be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ecca18323f6843a6ea879a3c8673a8d99a11698c0ce333449a784ba1ee4e73b"
     }
   }
