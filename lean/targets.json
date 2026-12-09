@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-085203-81B1-RosenzweigStanfillBellNonvanishing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that $p_{2m,S_1}(\\tfrac12-m)\\ne0$ for every positive integer $m$.",
+          "title": "Rosenzweig–Stanfill Open Problem 1.3 on Bell polynomial nonvanishing",
+          "value": "Theorem 1.2 expresses the residues of the diagonal fundamental solution at $t=\\tfrac12-m$ as nonzero factors times these Bell values. Nonvanishing would show that every such candidate with $m\\ge1$ is an actual simple pole."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $m$，都有 $p_{2m,S_1}(\\tfrac12-m)\\ne0$。",
+          "title": "Rosenzweig–Stanfill 关于贝尔多项式值非零性的开放问题 1.3",
+          "value": "定理 1.2 将基本解在空间对角线上、时间点 $t=\\tfrac12-m$ 的留数表示为这些贝尔多项式值与非零因子的乘积。非零性将说明 $m\\ge1$ 对应的每个候选点都是一阶极点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bart Rosenzweig",
+          "Jonathan Stanfill"
+        ],
+        "locator": "arXiv:2606.04225v1, §1, printed and PDF p. 2, Open Problem 1.3, Definition 1.1 and equation (1.8). Section 1.2, p. 6, equations (1.20)–(1.21).",
+        "path": "README.md",
+        "prior_credit": "Rosenzweig and Stanfill pose the universal nonvanishing problem and report checks for small indices. Their Theorem 1.2 and equation (1.7) identify the Bell values in the residues of the candidate poles.",
+        "revision": "bad2a23b173659a020c22d128f0c5f5a07bfe28f",
+        "sha256": "7e8f267aef8bcbdfdfb43b02c0fe4286dcbda9af5028b5648ce34b95a6b0d9be"
+      },
+      "state": "preparing",
+      "target_digest": "1ecca18323f6843a6ea879a3c8673a8d99a11698c0ce333449a784ba1ee4e73b"
+    }
+  }
 }
